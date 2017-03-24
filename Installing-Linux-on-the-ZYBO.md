@@ -24,7 +24,7 @@ In the process of installing Linux on the ZYBO board on a fresh installation of 
 apt install libncurses5-dev libncursesw5-dev u-boot-tools device-tree-compiler flex libssl-dev 
 ```
 
-To be able to cross compile for the ZYBO the `CROSS_COMPILE` variable has to be set for the Zynq-7000 (CodeSourcery - soft float).  The `$PATH` environment variable also has to be set correctly by exporting Xilinx `settings64.sh` file.
+To be able to cross compile for the ZYBO the `CROSS_COMPILE` variable has to be set for the Zynq-7000 (CodeSourcery - soft float), as shown below.  The `$PATH` environment variable also has to be set correctly by exporting the Xilinx `settings64.sh` file.
 
 ```bash
 export CROSS_COMPILE=arm-xilinx-linux-gnueabi-
