@@ -51,7 +51,7 @@ To build U-Boot for the ZYBO run the following commands:
 make zynq_zybo_config
 make
 ```
-When completed the a u-boot file is created in the source directory and the `mkimage` utility is created in the `tools` directory.
+When completed a u-boot file is created in the source directory and the `mkimage` utility is created in the `tools` directory.
 The `mkimage` needs to be available when building the kernel and therefore the `tools`  directory needs to be added to the `$PATH` variable:
 ```bash
 cd tools
@@ -59,7 +59,7 @@ export PATH=`pwd`:$PATH
 ```
 Later the u-boot file needs to be used in Xilinx SDK and because SDK only lists files with an extension, we need to give it one. 
 ```bash
-cp u-boot u-boot.elf
+mv u-boot u-boot.elf
 ```
 
 ### Build Linux Kernel
@@ -71,9 +71,9 @@ To build the Linux kernel correctly for the ZYBO it needs to be configured by ru
 make ARCH=arm xilinx_zynq_defconfig
 make ARCH=arm menuconfig
 ```
-Exit the kernel configuration menu without doing any changes if you do not want to configure the kernel further.
+No changes are required in the kernel configuration menu. Exit the menu unless you want to configure the kernel further.
 
-Then to build the kernel image run:
+To build the kernel image run:
 ```bash
 make ARCH=arm UIMAGE_LOADADDR=0x8000 uImage
 ```
@@ -81,10 +81,10 @@ At this point you may want to fetch a cup of coffee as it may take a couple of m
 In the process of making the `uImage` file, the U-Boot header will be added to the file.
 
 ### Create FSBL and Boot Image
-Launch Vivado and create a new project with the ZYBO as board.
+Launch Vivado and create a new project. Choose the ZYBO as the board.
 
 Create a new block design, add the `ZYNQ7 Processing System` and let Vivado do `Run block automation`.
-Then add the `Processor System Reset` and do not `Run Connection Automation`.
+Then add the `Processor System Reset`. Do not press `Run Connection Automation`.
 Connect the two IP cores as shown below. Hereafter you can add all the IP cores you need
 ![alt text]( https://github.com/SDU-Embedded/linux_zynq/raw/master/linux_zybo/zybo_fsbl.png "ZYBO block design")
 
