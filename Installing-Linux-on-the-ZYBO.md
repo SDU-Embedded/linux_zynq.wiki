@@ -18,7 +18,7 @@ Then fetch the relevant sources:
 - Device Tree compiler: [dtc](https://git.kernel.org/pub/scm/utils/dtc/dtc.git)
 
 ### Install and Setup of Tools
-In the process of installing Linux on the ZYBO board on a fresh installation of Ubuntu 16.04, it was found necessary to install the following packages.
+In the process of installing Linux on the ZYBO board on a fresh installation of Ubuntu 16.04, it was found necessary to install the following packages:
 
 ```bash
 apt install libncurses5-dev libncursesw5-dev u-boot-tools device-tree-compiler flex libssl-dev 
