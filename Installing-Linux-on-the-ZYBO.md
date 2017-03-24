@@ -13,7 +13,7 @@ Start by creating a directory for all the files that will be used.
 Then fetch the relevant sources:
 
 - U-Boot: [SDU-Embedded/u-boot-xlnx](https://github.com/SDU-Embedded/u-boot-xlnx)
-- Xilinx Linux Kernel 4.10 release: [zynmp-dt-fixes-for-4.10](https://github.com/SDU-Embedded/linux-xlnx/releases/tag/zynmp-dt-fixes-for-4.10)
+- Xilinx Linux Kernel 4.10 release (download .zip or .tar.gz): [zynmp-dt-fixes-for-4.10](https://github.com/SDU-Embedded/linux-xlnx/releases/tag/zynmp-dt-fixes-for-4.10)
 - Device Tree generator plugin for SDK: [SDU-Embedded/device-tree-xlnx](https://github.com/SDU-Embedded/device-tree-xlnx)
 - Device Tree compiler: [dtc](https://git.kernel.org/pub/scm/utils/dtc/dtc.git)
 
