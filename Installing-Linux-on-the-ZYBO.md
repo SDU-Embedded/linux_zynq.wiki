@@ -15,7 +15,6 @@ Then fetch the relevant sources:
 - U-Boot: [SDU-Embedded/u-boot-xlnx](https://github.com/SDU-Embedded/u-boot-xlnx)
 - Xilinx Linux Kernel 4.10 release (download .zip or .tar.gz): [zynmp-dt-fixes-for-4.10](https://github.com/SDU-Embedded/linux-xlnx/releases/tag/zynmp-dt-fixes-for-4.10)
 - Device Tree generator plugin for SDK: [SDU-Embedded/device-tree-xlnx](https://github.com/SDU-Embedded/device-tree-xlnx)
-- Device Tree compiler: [dtc](https://git.kernel.org/pub/scm/utils/dtc/dtc.git)
 
 ### Install and Setup of Tools
 In the process of installing Linux on the ZYBO board on a fresh installation of Ubuntu 16.04, it was found necessary to install the following packages:
@@ -31,9 +30,22 @@ export CROSS_COMPILE=arm-xilinx-linux-gnueabi-
 source <Xilinx installation directory>/Vivado/<version>/settings64.sh
 ``` 
 
-### Build Device Tree Compiler
-Navigate to the DTC source directory.
-Build the device tree compiler by running `make`:
+### Device Tree Compiler
+#### Check if Device Tree Compiler is installed
+
+Most systems have the `DTC` (Device Tree Compiler) installed.
+Check if your system has it by running: 
+
+```bash
+dtc -v
+```
+
+If the shell responds with a version number you can skip the next step.
+
+#### Build Device Tree Compiler
+Download `DTC` [here](https://git.kernel.org/pub/scm/utils/dtc/dtc.git).
+
+Navigate to the DTC source directory, then build by running `make`:
 
 ```bash
 make
@@ -57,13 +69,18 @@ The `mkimage` needs to be available when building the kernel and therefore the `
 cd tools
 export PATH=`pwd`:$PATH
 ```
-Later the u-boot file needs to be used in Xilinx SDK and because SDK only lists files with an extension, we need to give it one. 
+Later the u-boot file needs to be used in Xilinx SDK and because SDK only lists files with an extension, we need to give it one.
+Navigate one directory up and rename:
 ```bash
+cd ..
 mv u-boot u-boot.elf
 ```
 
 ### Build Linux Kernel
-Navigate to the Linux kernel source directory.
+Navigate to the Linux kernel source directory 'linux-xlnx-zynmp-dt-fixes-for-4.10'.
+
+Start by downloading the configuration file  `xilinx_zynq_defconfig`  [here](https://github.com/SDU-Embedded/linux_zynq/blob/master/linux_zybo/xilinx_zynq_defconfig).
+Then copy the file to `arch/arm/configs/`.
 
 To build the Linux kernel correctly for the ZYBO it needs to be configured by running the following commands:
 
@@ -102,7 +119,7 @@ Click Create Image and after a short wait the `BOOT.bin` file is created at the 
 #### Creating Device Tree Source files
 Building the device tree blob can be done with the same hardware as defined in the previous section. It needs to be done in SDK with hardware and bitstream exported.
 
-Start by downloading the `devicetree.dts` file [here](https://github.com/SDU-Embedded/linux_zynq/blob/master/linux_zybo/devicetree.dts) if you have not already cloned the [SDU-Embedded/linux_zynq](https://github.com/SDU-Embedded/linux_zynq) repository.
+Start by downloading the `devicetree.dts` file [here](https://github.com/SDU-Embedded/linux_zynq/blob/master/linux_zybo/devicetree.dts).
 
 Click on `Xilinx Tools` -> `Repositories`. In the Local Repositories area click `New`, navigate to the `device-tree-xlnx` directory and press `OK`.
 This makes the device tree generator directory available for SDK. 
