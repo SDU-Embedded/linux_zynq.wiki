@@ -86,7 +86,7 @@ Launch Vivado and create a new project. Choose the ZYBO as the board.
 Create a new block design, add the `ZYNQ7 Processing System` and let Vivado do `Run block automation`.
 Then add the `Processor System Reset`. Do not press `Run Connection Automation`.
 Connect the two IP cores as shown below. Hereafter you can add all the IP cores you need
-![alt text]( https://github.com/SDU-Embedded/linux_zynq/raw/master/linux_zybo/zybo_fsbl.png "ZYBO block design")
+![alt text]( https://github.com/SDU-Embedded/linux_zynq/raw/master/graphics/zybo_fsbl.png "ZYBO block design")
 
 Create HDL wrapper and generate bitstream.
 Export hardware including bitstream and launch SDK.
@@ -94,7 +94,7 @@ Create a new application project, give it a name, click next and choose `Zynq FS
 In the project explorer pane right-click on the project folder and choose `Create Boot Image`. In the Boot image partitions section click `Add`, navigate to the U-Boot source directory and click on the `u-boot.elf` file.
 
 The window should now look similar to the one shown below:
-![alt text](https://github.com/SDU-Embedded/linux_zynq/raw/master/linux_zybo/boot_image_window.png "Create Boot Image window")
+![alt text](https://github.com/SDU-Embedded/linux_zynq/raw/master/graphics/boot_image_window.png "Create Boot Image window")
 
 Click Create Image and after a short wait the `BOOT.bin` file is created at the specified output path.
 
@@ -134,7 +134,7 @@ The SD card needs to be formatted to:
 - ext4 formatted area of at least 1 GB, preferably a lot more, labeled ROOT_FS
 
 Using GParted the SD cards partitions should look like below:
-![alt text]( https://github.com/SDU-Embedded/linux_zynq/raw/master/linux_zybo/gparted.png "GParted window")
+![alt text]( https://github.com/SDU-Embedded/linux_zynq/raw/master/graphics/gparted.png "GParted window")
 
 ### Writing the SD card
 The following files should be placed in the `BOOT` partition of the SD card:
