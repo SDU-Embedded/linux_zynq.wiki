@@ -45,7 +45,7 @@ If the shell responds with a version number you can skip the next step.
 #### Build Device Tree Compiler
 Download `DTC` [here](https://git.kernel.org/pub/scm/utils/dtc/dtc.git).
 
-Navigate to the DTC source directory, then build by running `make`:
+Navigate to the DTC source directory `u-boot-xlnx`, then build by running `make`:
 
 ```bash
 make
