@@ -127,7 +127,7 @@ This makes the device tree generator directory available for SDK.
 
 Now click on `File` -> `New` -> `Board Support Package`. In the `Board Support Package OS` area click on `device_tree`, then `Finish`. A `Board Support Package Settings` window will appear, just click `OK`.
 
-In the project explorer pane right-click on the project directory and click on `Import`. Click `General`->`File system`, navigate to the directory of the downloaded `devicetree.dts`, click `OK`, tick the file and press `Finish`.
+In the project explorer pane right-click on the project directory `device_tree_bsp_0` and click on `Import`. Click `General`->`File system`, navigate to the directory of the downloaded `devicetree.dts`, click `OK`, tick the file and press `Finish`.
 
 The `devicetree.dts` imports the Xilinx generated `system-top.dts` and sets the correct boot arguments.
 
