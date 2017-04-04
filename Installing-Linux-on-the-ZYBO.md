@@ -77,7 +77,7 @@ mv u-boot u-boot.elf
 ```
 
 ### Build Linux Kernel
-Navigate to the Linux kernel source directory 'linux-xlnx-zynmp-dt-fixes-for-4.10'.
+Navigate to the Linux kernel source directory `linux-xlnx-zynmp-dt-fixes-for-4.10`.
 
 Start by downloading the configuration file  `xilinx_zynq_defconfig`  [here](https://github.com/SDU-Embedded/linux_zynq/blob/master/linux_zybo/xilinx_zynq_defconfig).
 Then copy the file to `arch/arm/configs/`.
