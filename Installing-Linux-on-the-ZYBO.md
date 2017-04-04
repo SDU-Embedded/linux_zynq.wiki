@@ -82,7 +82,7 @@ Navigate to the Linux kernel source directory `linux-xlnx-zynmp-dt-fixes-for-4.1
 Start by downloading the configuration file  `xilinx_zynq_defconfig`  [here](https://github.com/SDU-Embedded/linux_zynq/blob/master/linux_zybo/xilinx_zynq_defconfig).
 Then copy the file to `arch/arm/configs/`.
 
-To build the Linux kernel correctly for the ZYBO it needs to be configured by running the following commands:
+To build the Linux kernel correctly for the ZYBO it needs to be configured by running the following commands from the source directory:
 
 ```bash
 make ARCH=arm xilinx_zynq_defconfig
