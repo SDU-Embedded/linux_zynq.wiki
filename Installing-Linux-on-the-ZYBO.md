@@ -161,7 +161,7 @@ The following files should be placed in the `BOOT` partition of the SD card:
 - uImage
 
 The `ROOT_FS` partition needs to contain a Linux user space. Linaro can be used. The newest version can be found here: [latest linaro](http://releases.linaro.org/debian/images/developer-armhf/latest/).
-Download the `.tar.gz` file, decompress and copy to the contents of the `binary` folder to the `ROOT_FS` partition.
+Download the `.tar.gz` file, decompress and copy the contents of the `binary` folder to the `ROOT_FS` partition.
 
 # Booting the ZYBO
 Put the SD card in the ZYBO, be sure to set the Programming Mode jumper to SD, connect the ZYBO to your computer with a USB cable and start a serial port communications program such as `minicom` or `socat`.
