@@ -108,7 +108,7 @@ Connect the two IP cores as shown below. Hereafter you can add all the IP cores 
 
 Create HDL wrapper and generate bitstream.
 Export hardware including bitstream and launch SDK.
-Create a new application project, give it a name, click next and choose `Zynq FSBL`.
+Create a new application project, give it a name, click `next`. Choose `Zynq FSBL` and click `Finish`.
 In the project explorer pane right-click on the project folder and choose `Create Boot Image`. In the Boot image partitions section click `Add`, navigate to the U-Boot source directory and click on the `u-boot.elf` file.
 
 The window should now look similar to the one shown below:
