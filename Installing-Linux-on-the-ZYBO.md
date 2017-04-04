@@ -122,10 +122,10 @@ Building the device tree blob can be done with the same hardware as defined in t
 
 Start by downloading the `devicetree.dts` file [here](https://github.com/SDU-Embedded/linux_zynq/blob/master/linux_zybo/devicetree.dts).
 
-Click on `Xilinx Tools` -> `Repositories`. In the Local Repositories area click `New`, navigate to the `device-tree-xlnx` directory and press `OK`.
+In SDK click on `Xilinx Tools` -> `Repositories`. In the Local Repositories area click `New`, navigate to the `device-tree-xlnx` directory and press `OK`.
 This makes the device tree generator directory available for SDK. 
 
-Now click on `File` -> `New` -> `Board Support Package`. In the `Board Support Package OS` area click on `device_tree`. A `Board Support Package Settings` window will appear, just click `OK`.
+Now click on `File` -> `New` -> `Board Support Package`. In the `Board Support Package OS` area click on `device_tree`, then `Finish`. A `Board Support Package Settings` window will appear, just click `OK`.
 
 In the project explorer pane right-click on the project directory and click on `Import`. Click `General`->`File system`, navigate to the directory of the downloaded `devicetree.dts`, click `OK`, tick the file and press `Finish`.
 
