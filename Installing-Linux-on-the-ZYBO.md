@@ -132,7 +132,7 @@ In the project explorer pane right-click on the project directory `device_tree_b
 The `devicetree.dts` imports the Xilinx generated `system-top.dts` and sets the correct boot arguments.
 
 #### Compiling a Device Tree Blob file
-The previously built utility, device tree compiler, needs to be used to compile a device tree blob file.
+Now device tree compiler `dtc` needs to be used to compile a device tree blob file, `.dtb`.
 
 Navigate to the following directory:
 ```bash
