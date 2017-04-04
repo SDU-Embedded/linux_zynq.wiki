@@ -96,6 +96,7 @@ make ARCH=arm UIMAGE_LOADADDR=0x8000 uImage
 ```
 At this point you may want to fetch a cup of coffee as it may take a couple of minutes to complete.
 In the process of making the `uImage` file, the U-Boot header will be added to the file.
+When the process is finished the kernel is compiled into the `uImage` that is located at `arch/arm/boot/`
 
 ### Create FSBL and Boot Image
 Launch Vivado and create a new project. Choose the ZYBO as the board.
