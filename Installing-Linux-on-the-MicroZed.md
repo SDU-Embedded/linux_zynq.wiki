@@ -160,7 +160,7 @@ The following files should be placed in the `BOOT` partition of the SD card:
 - devicetree.dtb
 - uImage
 
-The `ROOT_FS` partition needs to contain a Linux user space. Linaro can be used. The newest version can be found here: [latest linaro](http://releases.linaro.org/debian/images/developer-armhf/latest/).
+The `ROOT_FS` partition needs to contain a Linux user space.  Linaro can be used. The 17.02 version can be found here: [linaro 17.02](http://releases.linaro.org/debian/images/developer-armhf/17.02/).
 Download the `.tar.gz` file, decompress and copy the contents of the `binary` folder to the `ROOT_FS` partition.
 
 # Booting the MicroZed
