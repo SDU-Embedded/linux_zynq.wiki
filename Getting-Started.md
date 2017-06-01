@@ -1,7 +1,7 @@
 The following guide will help you get started with your freshly installed Linaro Linux.
 
 ***
-# Getting Started
+
 ### Prerequisites
 - Embedded platform with Linaro Linux 
 - openssh-server installed on your host computer, [guide](https://help.ubuntu.com/lts/serverguide/openssh-server.html).
