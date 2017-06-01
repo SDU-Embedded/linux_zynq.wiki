@@ -104,3 +104,9 @@ Now, using the Makefile is as simple as typing `make` in the root folder to buil
 Clearly, this example barely scratches the surface, in fact, some might argue that it is not even close to the surface of what is possible with Make. The techniques used here and a heap more are available in the [GNU make](https://www.gnu.org/software/make/manual/make.html) documentation.
 
 Happy Debugging! 
+***
+Maintainers:
+
+Thomas Søndergaard Christensen <thomc12@student.sdu.dk> 
+
+Mikkel Skaarup Jaedicke <mijae12@student.sdu.dk>
