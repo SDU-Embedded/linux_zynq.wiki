@@ -2,7 +2,7 @@ While the Zynq-7000 series platform is a powerful one, it can become quite tedio
 This guide will go through the process of setting up a Linux environment for cross compilation.
 A small program is made available to assist with some of the concepts in this project.
 
-## Setting up the environment
+## Setting up the Environment
 Xilinx provides a number of compilers with the Vivado installation. Which one to use depends on the platform to be compiled for. In the case of the Linux environment for the [MicroZed](https://github.com/SDU-Embedded/linux_zynq/wiki/Installing-Linux-on-the-MicroZed) or [Zybo](https://github.com/SDU-Embedded/linux_zynq/wiki/Installing-Linux-on-the-ZYBO) available here at SDU-Embedded, `arm-linux-gnueabihf-gcc` should be used. In order to access this, source the following in a terminal:
 	
 	source path/to/vivado/2016.4/settings64.sh
