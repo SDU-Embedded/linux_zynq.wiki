@@ -99,6 +99,8 @@ This is the actual build step in the Makefile. It creates, or links, all of the 
 
 Finally, a rule to make cleaning up the project folder simple. The `.PHONY` directive tells make that this rule should not result in an output file. It is not strictly necessary but could potentially save some headaches. Next, the recipe simply empties the build folder and removes any object file from the `src/` folder.
 
-Now, using the Makefile is as simple as typing `make` in the root folder to build the project and `make clean` to remove the build files again. 
+Now, using the Makefile is as simple as typing `make` in the root folder to build the project and `make clean` to remove the build files again.
+
+Clearly, this example barely scratches the surface, in fact, some might argue that it is not even close to the surface of what is possible with Make. The techniques used here and a heap more are available in the [GNU make](https://www.gnu.org/software/make/manual/make.html) documentation.
 
 Happy Debugging! 
