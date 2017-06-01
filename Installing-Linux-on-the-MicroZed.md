@@ -175,5 +175,8 @@ Be sure that the JP jumpers are set to SD boot like shown below.
 Now you can view the output of the boot process on the MicroZed.
 
 ***
-Maintainers: Thomas Søndergaard Christensen <thomc12@student.sdu.dk> 
-and Mikkel Skaarup Jaedicke <mijae12@student.sdu.dk>
+Maintainers: 
+
+Thomas Søndergaard Christensen <thomc12@student.sdu.dk> 
+
+Mikkel Skaarup Jaedicke <mijae12@student.sdu.dk>
