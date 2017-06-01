@@ -1,4 +1,3 @@
-# Cross Compilation for the Zynq Platform
 While the Zynq-7000 series platform is a powerful one, it can become quite tedious to develop on the platform using SSH and the sometimes unreasonably slow build times.
 This guide will go through the process of setting up a Linux environment for cross compilation.
 A small program is made available to assist with some of the concepts in this project.
