@@ -4,11 +4,11 @@ It is based upon the workflow of [Xilinx Linux getting started guide](http://www
 
 ***
 # Building the Boot Files
-### Prerequisites
+### 1. Prerequisites
 - Working installation of Xilinx Vivado and SDK.
 - ZYBO board files installed: [Installation guide](https://reference.digilentinc.com/reference/software/vivado/board-files?redirect=1)
 
-### Fetching Sources
+### 2. Fetching Sources
 Start by creating a directory for all the files that will be used.
 Then fetch the relevant sources:
 
@@ -16,7 +16,7 @@ Then fetch the relevant sources:
 - Xilinx Linux Kernel 4.10 release (download .zip or .tar.gz): [zynmp-dt-fixes-for-4.10](https://github.com/SDU-Embedded/linux-xlnx/releases/tag/zynmp-dt-fixes-for-4.10)
 - Device Tree generator plugin for SDK: [SDU-Embedded/device-tree-xlnx](https://github.com/SDU-Embedded/device-tree-xlnx)
 
-### Install and Setup of Tools
+### 3. Install and Setup of Tools
 In the process of installing Linux on the ZYBO board on a fresh installation of Ubuntu 16.04, it was found necessary to install the following packages:
 
 ```bash
@@ -30,7 +30,7 @@ export CROSS_COMPILE=arm-xilinx-linux-gnueabi-
 source <Xilinx installation directory>/Vivado/<version>/settings64.sh
 ``` 
 
-### Device Tree Compiler
+### 4. Device Tree Compiler
 #### Check if Device Tree Compiler is installed
 
 Most systems have the `DTC` (Device Tree Compiler) installed.
@@ -56,7 +56,7 @@ Xilinx recommends adding this directory to the `$PATH` variable:
 export PATH=`pwd`:$PATH
 ```
 
-### Build U-Boot
+### 5. Build U-Boot
 Navigate to the U-Boot source directory `u-boot-xlnx`.
 To build U-Boot for the ZYBO run the following commands:
 ```bash
@@ -76,7 +76,7 @@ cd ..
 mv u-boot u-boot.elf
 ```
 
-### Build Linux Kernel
+### 6. Build Linux Kernel
 Navigate to the Linux kernel source directory `linux-xlnx-zynmp-dt-fixes-for-4.10`.
 
 Start by downloading the configuration file  `xilinx_zynq_defconfig`  [here](https://github.com/SDU-Embedded/linux_zynq/blob/master/linux_zybo/xilinx_zynq_defconfig).
@@ -98,7 +98,7 @@ At this point you may want to fetch a cup of coffee as it may take a couple of m
 In the process of making the `uImage` file, the U-Boot header will be added to the file.
 When the process is finished the kernel is compiled into the `uImage` that is located at `arch/arm/boot/`
 
-### Create FSBL and Boot Image
+### 7. Create FSBL and Boot Image
 Launch Vivado and create a new project. Choose the ZYBO as the board.
 
 Create a new block design, add the `ZYNQ7 Processing System` and let Vivado do `Run block automation`.
@@ -116,7 +116,7 @@ The window should now look similar to the one shown below:
 
 Click Create Image and after a short wait the `BOOT.bin` file is created at the specified output path.
 
-### Build Device Tree Blob
+### 8. Build Device Tree Blob
 #### Creating Device Tree Source files
 Building the device tree blob can be done with the same hardware as defined in the previous section. It needs to be done in SDK with hardware and bitstream exported.
 
@@ -143,7 +143,7 @@ Compile the `devicetree.dtb` file using the `dtc` utility by running the followi
 dtc -I dts -O dtb -o devicetree.dtb devicetree.dts
 ```
 # Creating a Bootable SD card
-### Formatting the SD card
+### 9. Formatting the SD card
 A SD card can be formatted using different tools. The command line utility [fdisk](https://wiki.archlinux.org/index.php/Fdisk) or the GUI [GParted](http://gparted.org/) are the most popular.
 
 The SD card needs to be formatted to:
@@ -154,7 +154,7 @@ The SD card needs to be formatted to:
 Using GParted the SD cards partitions should look like below:
 ![alt text]( https://github.com/SDU-Embedded/linux_zynq/raw/master/graphics/gparted.png "GParted window")
 
-### Writing the SD card
+### 10. Writing the SD card
 The following files should be placed in the `BOOT` partition of the SD card:
 - BOOT.bin
 - devicetree.dtb
