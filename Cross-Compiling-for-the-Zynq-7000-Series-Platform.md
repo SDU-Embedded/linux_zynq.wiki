@@ -2,7 +2,7 @@ While the Zynq-7000 series platform is a powerful one, it can become quite tedio
 This guide will go through the process of setting up a Linux environment for cross compilation.
 A small program is made available to assist with some of the concepts in this project.
 
-## Setting up the Environment
+### Setting up the Environment
 This guide assumes that a working installation of Vivado 2016.4 or later is installed on the host machine. Xilinx provides a number of compilers with the Vivado installation. Which one to use depends on the platform to be compiled for. In the case of the Linux environment for the [MicroZed](https://github.com/SDU-Embedded/linux_zynq/wiki/Installing-Linux-on-the-MicroZed) or [Zybo](https://github.com/SDU-Embedded/linux_zynq/wiki/Installing-Linux-on-the-ZYBO) available here at SDU-Embedded, `arm-linux-gnueabihf-gcc` should be used. In order to access this, source the following in a terminal:
 	
 	source path/to/vivado/2016.4/settings64.sh
@@ -11,7 +11,7 @@ Running this command will add a number of Xilinx related paths to `$PATH`, among
 
 	echo "source path/to/vivado/2016.4/settings64.sh" >> ~/.bashrc
 
-## Compiling a Program
+### Compiling a Program
 Once the above step is done, the cross compiler can be used in the same manner as gcc:
 	
 	arm-linux-gnueabihf-gcc -o hello hello.c -I ../include/
@@ -32,7 +32,7 @@ Throughout the remainder of this guide, reference will be made to a [simple c pr
 
 Every build file is written to the `bin/` folder, every header file to the `include/` folder and every source file to the `src/` folder.
 
-## Creating a Makefile
+### Creating a Makefile
 
 This is the Makefile, also present in the root folder of the hello project. While this is probably not sufficient for every project, it should at least provide a good starting point that can later be changed to fit the needs of the project. The functionality is explained throughout the remainder of the guide.
 	
