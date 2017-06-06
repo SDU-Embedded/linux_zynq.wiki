@@ -61,3 +61,11 @@ ssh <user>@192.168.10.1
 
 Now you should have access to your platform.
 Have fun :)
+
+
+***
+Maintainers: 
+
+Thomas Søndergaard Christensen <thomc12@student.sdu.dk> 
+
+Mikkel Skaarup Jaedicke <mijae12@student.sdu.dk>
