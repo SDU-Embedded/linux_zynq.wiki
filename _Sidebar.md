@@ -8,4 +8,5 @@
 
 ### [Cross Compiling for the Zynq](https://github.com/SDU-Embedded/linux_zynq/wiki/Cross-Compiling-for-the-Zynq-7000-Series-Platform)
 
+### [Cross Compiling Kernel Modules for the Zynq](https://github.com/SDU-Embedded/linux_zynq/wiki/Cross-Compiling-Kernel-Modules-for-the-Zynq-7000-Series-Platform)
 
