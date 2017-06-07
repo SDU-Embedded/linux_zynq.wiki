@@ -76,7 +76,7 @@ source path/to/vivado/2016.4/settings64.sh
 Running this command will add a number of Xilinx related paths to `$PATH`, among them the path to all of the provided compilers. Retyping this command becomes tedious reasonably fast and the recommended approach is to add the above line to the `.bashrc` file with:
 
 ```bash 
-echo "source path/to/vivado/2016.4/makesettings64.sh" >> ~/.bashrc
+echo "source path/to/vivado/2016.4/settings64.sh" >> ~/.bashrc
 ```
 
 The remainder of this guide is spent presenting a makefile which can be used for building kernel modules. In order to actually put it to the test a (very) small kernel module is made [available](https://github.com/SDU-Embedded/linux_zynq/tree/master/examples/cross_compile/kernel_module) in this guide.
