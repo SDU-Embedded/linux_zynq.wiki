@@ -69,14 +69,14 @@ With a kernel module in hand, it is now time to get it built!
 ### 3. Setting up the Environment
 This guide assumes that a working installation of Vivado 2016.4 or later is installed on the host machine. Xilinx provides a number of compilers with the Vivado installation. Which one to use depends on the platform to be compiled for. In the case of the Linux environment for the [MicroZed](https://github.com/SDU-Embedded/linux_zynq/wiki/Installing-Linux-on-the-MicroZed) or [Zybo](https://github.com/SDU-Embedded/linux_zynq/wiki/Installing-Linux-on-the-ZYBO) available here at SDU-Embedded, `arm-linux-gnueabihf-gcc` should be used. In order to access this, source the following in a terminal:
 
-```	
+```bash	
 source path/to/vivado/2016.4/settings64.sh
 ```
 
 Running this command will add a number of Xilinx related paths to `$PATH`, among them the path to all of the provided compilers. Retyping this command becomes tedious reasonably fast and the recommended approach is to add the above line to the `.bashrc` file with:
 
-```
-echo "source path/to/vivado/2016.4/settings64.sh" >> ~/.bashrc
+```bash 
+echo "source path/to/vivado/2016.4/makesettings64.sh" >> ~/.bashrc
 ```
 
 The remainder of this guide is spent presenting a makefile which can be used for building kernel modules. In order to actually put it to the test a (very) small kernel module is made [available](https://github.com/SDU-Embedded/linux_zynq/tree/master/examples/cross_compile/kernel_module) in this guide.
@@ -84,7 +84,7 @@ The remainder of this guide is spent presenting a makefile which can be used for
 ### 4. Creating a Makefile
 This makefile is also available in the [examples](https://github.com/SDU-Embedded/linux_zynq/tree/master/examples/cross_compile/kernel_module). This file serves as a good starting point for using kbuild to build kernel modules. The functionality of the makefile is explained below.
 
-```
+```make
 export ARCH:=arm
 export CROSS_COMPILE:=arm-xilinx-linux-gnueabi-
 
@@ -104,20 +104,20 @@ clean:
 
 Initially, it is necessary to export a few variables. The target architecture is set with the variable ARCH to the ARM architechture. After this the CROSS_COMPILE variable is set to tell make which compiler to use. As mentioned previously, in the case of the Zynq platform, arm-xilinx-linux-gnueabi- should be used. Finally, the compiler is set to gcc.
 
-```
+```make
 obj-m += simple.o
 ```
 
 This line is the list of kernel modules to be built. The += assignment ensures that the operand is appended to the list, rather than overwriting the current content.
 
-```
+```make
 KDIR := path/to/linux-xlnx-zynmp-dt-fixes-for-4.10
 PWD := $(shell pwd)
 ```
 
 In order for kbuild to correctly build the module, it needs to know the location of the kernel headers of the kernel that the module is being built for. This information is given in the KDIR variable. The location of the built files is given in the PWD variable. Here, the shell keyword is used to execute a command in the shell. In this case pwd is called to print the current directory. For this reason make should always be called from the folder where the makefile is present.
 
-```
+```make
 default:
 	${MAKE} -C ${KDIR} M=${PWD} modules
 
