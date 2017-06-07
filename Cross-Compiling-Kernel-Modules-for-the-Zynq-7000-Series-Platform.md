@@ -67,7 +67,7 @@ These two macros are used to identify the initialization and cleanup functions. 
 With a kernel module in hand, it is now time to get it built!
 
 ### 3. Setting up the Environment
-This guide assumes that a working installation of Vivado 2016.4 or later is installed on the host machine. Xilinx provides a number of compilers with the Vivado installation. Which one to use depends on the platform to be compiled for. In the case of the Linux environment for the [MicroZed](https://github.com/SDU-Embedded/linux_zynq/wiki/Installing-Linux-on-the-MicroZed) or [Zybo](https://github.com/SDU-Embedded/linux_zynq/wiki/Installing-Linux-on-the-ZYBO) available here at SDU-Embedded, `arm-linux-gnueabihf-gcc` should be used. In order to access this, source the following in a terminal:
+This guide assumes that a working installation of Vivado 2016.4 or later is installed on the host machine. It should work on previous versions of Vivado as well. Xilinx provides a number of compilers with the Vivado installation. Which one to use depends on the platform to be compiled for. In the case of the Linux environment for the [MicroZed](https://github.com/SDU-Embedded/linux_zynq/wiki/Installing-Linux-on-the-MicroZed) or [Zybo](https://github.com/SDU-Embedded/linux_zynq/wiki/Installing-Linux-on-the-ZYBO) available here at SDU-Embedded, `arm-linux-gnueabihf-gcc` should be used. In order to access this, source the following in a terminal:
 
 ```bash	
 source path/to/vivado/2016.4/settings64.sh
@@ -76,13 +76,14 @@ source path/to/vivado/2016.4/settings64.sh
 Running this command will add a number of Xilinx related paths to `$PATH`, among them the path to all of the provided compilers. Retyping this command becomes tedious reasonably fast and the recommended approach is to add the above line to the `.bashrc` file with:
 
 ```bash 
-echo "source path/to/vivado/2016.4/settings64.sh" >> ~/.bashrc
+echo "alias xilsource="source ~/Programs/xilinx/Vivado/2016.4/settings64.sh" >> ~/.bashrc
 ```
+Now actually sourcing the file can be done by writing `xilsource` in the terminal. Restarting the terminal is required in order for the `.bashrc` to be reloaded. It is possible to only write the part in the quotation marks into the `.bashrc` to automatically source the file upon opening a terminal window. This is know to cause issues on some systems.
 
 The remainder of this guide is spent presenting a makefile which can be used for building kernel modules. In order to actually put it to the test a (very) small kernel module is made [available](https://github.com/SDU-Embedded/linux_zynq/tree/master/examples/cross_compile/kernel_module) in this guide.
 
 ### 4. Creating a Makefile
-This makefile is also available in the [examples](https://github.com/SDU-Embedded/linux_zynq/tree/master/examples/cross_compile/kernel_module). This file serves as a good starting point for using kbuild to build kernel modules. The functionality of the makefile is explained below.
+This makefile is also available in the [examples](https://github.com/SDU-Embedded/linux_zynq/tree/master/examples/cross_compile/kernel_module). This file serves as a good starting point for using `kbuild` to build kernel modules. The functionality of the makefile is explained below.
 
 ```make
 export ARCH:=arm
@@ -102,20 +103,20 @@ clean:
 	${MAKE} -C ${KDIR} M=${PWD} clean
 ```
 
-Initially, it is necessary to export a few variables. The target architecture is set with the variable ARCH to the ARM architechture. After this the CROSS_COMPILE variable is set to tell make which compiler to use. As mentioned previously, in the case of the Zynq platform, arm-xilinx-linux-gnueabi- should be used. Finally, the compiler is set to gcc.
+Initially, it is necessary to export a few variables. The target architecture is set with the variable `ARCH` to the ARM architechture. After this the `CROSS_COMPILE` variable is set to tell make which compiler to use. As mentioned previously, in the case of the Zynq platform, `arm-xilinx-linux-gnueabi-` should be used. Finally, the compiler is set to `gcc`.
 
 ```make
 obj-m += simple.o
 ```
 
-This line is the list of kernel modules to be built. The += assignment ensures that the operand is appended to the list, rather than overwriting the current content.
+This line is the list of kernel modules to be built. The `+=` assignment ensures that the operand is appended to the list, rather than overwriting the current content.
 
 ```make
 KDIR := path/to/linux-xlnx-zynmp-dt-fixes-for-4.10
 PWD := $(shell pwd)
 ```
 
-In order for kbuild to correctly build the module, it needs to know the location of the kernel headers of the kernel that the module is being built for. This information is given in the KDIR variable. The location of the built files is given in the PWD variable. Here, the shell keyword is used to execute a command in the shell. In this case pwd is called to print the current directory. For this reason make should always be called from the folder where the makefile is present.
+In order for `kbuild` to correctly build the module, it needs to know the location of the kernel headers of the kernel that the module is being built for. This information is given in the `KDIR` variable. The location of the built files is given in the `PWD` variable. Here, the `shell` keyword is used to execute a command in the shell. In this case `pwd` is called to print the current directory. For this reason `make` should always be called from the folder where the makefile is present.
 
 ```make
 default:
@@ -125,9 +126,9 @@ clean:
 	${MAKE} -C ${KDIR} M=${PWD} clean
 ```
 
-The format of these final lines and a few other details on make and its syntax is explained in more detail [here](https://github.com/SDU-Embedded/linux_zynq/wiki/Cross-Compiling-for-the-Zynq-7000-Series-Platform#creating-a-makefile). The default rule calls make with the -C flag. This flag changes directory to, in this case, KDIR, the directory where the linux header files are present. M= lets kbuild know that an external module is being built and the given argument is the directory that the module is placed in. In this case the working directory. modules, while not strictly necessary, serves as a placeholder for the target.
+The format of these final lines and a few other details on make and its syntax is explained in more detail [here](https://github.com/SDU-Embedded/linux_zynq/wiki/Cross-Compiling-for-the-Zynq-7000-Series-Platform#creating-a-makefile). The default rule calls make with the `-C` flag. This flag changes directory to, in this case, `KDIR`, the directory where the linux header files are present. `M=` lets kbuild know that an external module is being built and the given argument is the directory that the module is placed in, in this case the working directory. `modules`, while not strictly necessary, serves as a placeholder for the target.
 
-Finally, the clean recipe will use kbuild to remove any files generated by the build process.
+Finally, the clean recipe will use `kbuild` to remove any files generated by the build process.
 
 Using the Makefile can be done by simply calling `make` from the directory where `simple.c` is placed and calling `make clean` will empty the folder of all files but `Makefile` and `simple.c`.
 
@@ -139,7 +140,7 @@ scp simple.ko <user>@192.168.10.1:~/<path>
 ```
 
 ### 6. Testing the Device Driver
-Before inserting any modules we want to take a look at the kernel log. This can be done by using `dmesg`. The option 'w' allows for following the log and `H` enables user-friendly features such as colors and relative time:
+Before inserting any modules we want to take a look at the kernel log. This can be done by using `dmesg`. The option `w` allows for following the log and `H` enables user-friendly features such as colors and relative time:
 ```bash
 dmesg -wH
 ```
