@@ -42,7 +42,7 @@ chsh -s /bin/bash
 
 ### Creating a new User
 
-It is advised to run all commands as root, so we will create a new user and add it to the `sudo` group:
+It is not advisable to run all commands as root, so we will create a new user and add it to the `sudo` group:
 
 ```bash
 useradd -m -d /home/<user> <user>
