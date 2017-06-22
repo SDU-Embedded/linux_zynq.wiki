@@ -9,7 +9,8 @@ This guide assumes that a working installation of Vivado 2016.4 or later is inst
 
 Running this command will add a number of Xilinx related paths to `$PATH`, among them the path to all of the provided compilers. Retyping this command becomes tedious reasonably fast and the recommended approach is to add the above line to the `.bashrc` file with:
 
-	echo "source path/to/vivado/2016.4/settings64.sh" >> ~/.bashrc
+	echo "alias xilsource="source ~/Programs/xilinx/Vivado/2016.4/settings64.sh" >> ~/.bashrc
+
 
 ### 2. Compiling a Program
 Once the above step is done, the cross compiler can be used in the same manner as gcc:
