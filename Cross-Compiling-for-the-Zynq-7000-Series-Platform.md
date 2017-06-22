@@ -19,7 +19,7 @@ Once the above step is done, the cross compiler can be used in the same manner a
 
 It is likely that, as a project evolves, more and more files and flags will have to be added to this command. `make` can be used to assist in making the build process less tedious.
 
-Throughout the remainder of this guide, reference will be made to a [simple c program](https://github.com/SDU-Embedded/linux_zynq/tree/master/examples/cross_compile) which was made to assist in presenting some of the concepts. The folder structure of that program is relevant to the process and is shown here for convenience.
+Throughout the remainder of this guide, reference will be made to a [simple c program](https://github.com/SDU-Embedded/linux_zynq/tree/master/examples/cross_compile/user_space_program) which was made to assist in presenting some of the concepts. The folder structure of that program is relevant to the process and is shown here for convenience.
 
 	.
 	+-- Makefile
