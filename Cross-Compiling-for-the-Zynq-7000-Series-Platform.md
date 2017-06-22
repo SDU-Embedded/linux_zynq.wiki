@@ -102,7 +102,7 @@ Finally, a rule to make cleaning up the project folder simple. The `.PHONY` dire
 
 Now, using the Makefile is as simple as typing `make` in the root folder to build the project and `make clean` to remove the build files again.
 
-#### 4. Transferring the Kernel Module
+#### 4. Transferring the Executable
 Upon calling `make` the executable will be created. This file needs to be transferred to the Zynq platform. This can be done using `scp`, which a secure way of transferring files based on `ssh`:
 
 ```bash
