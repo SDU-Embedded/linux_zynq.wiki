@@ -169,8 +169,6 @@ It is important to transfer the files correctly to maintain the file permissions
 
 # Booting the MicroZed
 
-microzed_jumpers.png
-
 Put the SD card in the MicroZed, connect the MicroZed to your computer with a USB cable and start a serial port communications program such as `minicom` or `socat`.
 Be sure that the JP jumpers are set to SD boot like shown below.
 ![alt text](https://github.com/SDU-Embedded/linux_zynq/raw/master/graphics/microzed_jumpers.png "MicroZed JP jumper setting for SD boot.")
