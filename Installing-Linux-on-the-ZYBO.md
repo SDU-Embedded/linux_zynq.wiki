@@ -98,6 +98,17 @@ At this point you may want to fetch a cup of coffee as it may take a couple of m
 In the process of making the `uImage` file, the U-Boot header will be added to the file.
 When the process is finished the kernel is compiled into the `uImage` that is located at `arch/arm/boot/`
 
+To build the kernel modules run:
+```bash
+make ARCH=arm modules
+```
+
+The modules need to be installed into the file system (the other partition of the SD card). The easiest way is to mount the partition and install the modules directly into it, but it is also possible to use a local folder and move the modules later.
+To install the modules into the mounted file system run:
+```bash
+sudo make ARCH=arm INSTALL_MOD_PATH=mnt/ modules_install
+```
+
 ### 7. Create FSBL and Boot Image
 Launch Vivado and create a new project. Choose the ZYBO as the board.
 
