@@ -103,7 +103,7 @@ To build the kernel modules run:
 make ARCH=arm modules
 ```
 
-The modules need to be installed into the file system (the other partition of the SD card). The easiest way is to mount the partition and install the modules directly into it, but it is also possible to use a local folder and move the modules later.
+The modules need to be installed into the file system (the second partition of the SD card). The easiest way is to mount the partition and install the modules directly into it, but it is also possible to use a local folder and move the modules later.
 To install the modules into the mounted file system run:
 ```bash
 sudo make ARCH=arm INSTALL_MOD_PATH=mnt/ modules_install
