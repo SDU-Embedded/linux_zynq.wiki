@@ -6,6 +6,11 @@
 
 ### [Getting Started](https://github.com/SDU-Embedded/linux_zynq/wiki/Getting-Started)
 
+### Connecting to the Internet
+- [Connecting to the Internet using Linux](https://github.com/SDU-Embedded/linux_zynq/wiki/Connecting-to-the-Internet-via-Linux-PC)
+- Connecting to the Internet using Windows
+- Connecting to the Internet using MacOS
+
 ### [Cross Compiling for the Zynq](https://github.com/SDU-Embedded/linux_zynq/wiki/Cross-Compiling-for-the-Zynq-7000-Series-Platform)
 
 ### [Cross Compiling Kernel Modules for the Zynq](https://github.com/SDU-Embedded/linux_zynq/wiki/Cross-Compiling-Kernel-Modules-for-the-Zynq-7000-Series-Platform)
