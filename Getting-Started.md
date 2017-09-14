@@ -12,12 +12,12 @@ The easiest way to persistently change to a static IP address of the target is b
 ```bash
 auto eth0
 iface eth0 inet static
-address 192.168.10.1
+address 192.168.137.2
 netmask 255.255.255.0
-gateway 192.168.10.2
+gateway 192.168.137.1
 ```
 
-Be sure to set your hosts IP address to `192.168.10.2`.
+Be sure to set your hosts IP address to `192.168.137.1`.
 
 ### Connection
 Put the SD card back in your embedded platform, connect it to your host computer and determine the device by looking in the `/dev` folder.
@@ -56,7 +56,7 @@ login <user>
  `openssh-client` is installed on the device and the device can now be reached from your host computer by connecting the Ethernet cable (remember to have same IP address range) and running:
 
 ```bash
-ssh <user>@192.168.10.1
+ssh <user>@192.168.137.2
 ```
 
 Now you should have access to your platform.
