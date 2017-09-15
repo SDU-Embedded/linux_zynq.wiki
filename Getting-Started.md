@@ -12,9 +12,10 @@ The easiest way to persistently change to a static IP address of the target is b
 ```bash
 auto eth0
 iface eth0 inet static
-address 192.168.137.2
-netmask 255.255.255.0
-gateway 192.168.137.1
+  address 192.168.137.2
+  netmask 255.255.255.0
+  gateway 192.168.137.1
+  dns-nameservers 8.8.8.8
 ```
 
 Be sure to set your hosts IP address to `192.168.137.1`.
