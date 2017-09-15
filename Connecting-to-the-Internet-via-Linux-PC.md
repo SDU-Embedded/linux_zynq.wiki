@@ -38,7 +38,7 @@ On an ancient machine the interface will probably be called ```wlan0``` or ```wl
 When the name of the interface is found an entry can be made in the ```iptable``` which allows incoming traffic to be rerouted to the WiFi interface. Do:
 
 ```bash
-sudo iptables -t nat -A POSTROUTING -o <interface_name> -j MASQUARADE
+sudo iptables -t nat -A POSTROUTING -o <interface_name> -j MASQUERADE
 ```
 ### 3. Connect!
 This should be all.
