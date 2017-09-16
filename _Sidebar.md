@@ -6,6 +6,8 @@
 
 ### [Getting Started](https://github.com/SDU-Embedded/linux_zynq/wiki/Getting-Started)
 
+### [Accessing GPIOs from linux](https://github.com/SDU-Embedded/linux_zynq/wiki/Accessing-GPIOs-from-linux)
+
 ### Connecting to the Internet
 - [Connecting to the Internet using Linux](https://github.com/SDU-Embedded/linux_zynq/wiki/Connecting-to-the-Internet-via-Linux-PC)
 - Connecting to the Internet using Windows
