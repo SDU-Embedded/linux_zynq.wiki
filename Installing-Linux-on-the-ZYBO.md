@@ -28,7 +28,8 @@ To be able to cross compile for the ZYBO the `CROSS_COMPILE` variable has to be 
 ```bash
 export CROSS_COMPILE=arm-xilinx-linux-gnueabi-
 source <Xilinx installation directory>/Vivado/<version>/settings64.sh
-``` 
+```
+* Note that arm-xilinx-linux-gnueabi- is deprecated and from SDK 2017.2 was removed. Use instead arm-linux-gnueabihf- 
 
 ### 4. Device Tree Compiler
 #### Check if Device Tree Compiler is installed
