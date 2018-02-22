@@ -4,6 +4,4 @@ This page contains information related to running linux on the Zynq 7000 Series 
 ***
 Maintainers: 
 
-Thomas Søndergaard Christensen <thomc12@student.sdu.dk> 
-
-Mikkel Skaarup Jaedicke <mijae12@student.sdu.dk>
+Thomas Søndergaard Christensen <thsc@mmmi.sdu.dk> 
