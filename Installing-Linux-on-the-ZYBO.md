@@ -114,8 +114,13 @@ sudo make ARCH=arm INSTALL_MOD_PATH=mnt/ modules_install
 Launch Vivado and create a new project. Choose the ZYBO as the board.
 
 Create a new block design, add the `ZYNQ7 Processing System` and let Vivado do `Run block automation`.
-Then add the `Processor System Reset`. Do not press `Run Connection Automation`.
-Connect the two IP cores as shown below. Hereafter you can add all the IP cores you need
+Double click the `ZYNQ7 Processing System` and verify that `ENET 0` is set to `MIO 16 .. MIO 27` and `MDIO` is set to `MIO 52 .. MIO 53` as shown below.
+
+![alt text]( https://github.com/SDU-Embedded/linux_zynq/raw/master/graphics/mio_config.png "MIO Configuration")
+
+Now add the `Processor System Reset`. Do not press `Run Connection Automation`.
+Connect the two IP cores as shown below. Hereafter you can add all the IP cores you need.
+
 ![alt text]( https://github.com/SDU-Embedded/linux_zynq/raw/master/graphics/zybo_fsbl.png "ZYBO block design")
 
 Create HDL wrapper and generate bitstream.
@@ -186,6 +191,4 @@ Now you can view the output of the boot process on the ZYBO.
 ***
 Maintainers: 
 
-Thomas Søndergaard Christensen <thomc12@student.sdu.dk> 
-
-Mikkel Skaarup Jaedicke <mijae12@student.sdu.dk>
+Thomas Søndergaard Christensen <thsc@mmmi.sdu.dk> 
