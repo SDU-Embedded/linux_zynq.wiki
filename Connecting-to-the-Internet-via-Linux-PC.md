@@ -50,7 +50,7 @@ ping 8.8.8.8
 ***
 Maintainers: 
 
-Thomas Søndergaard Christensen <thomc12@student.sdu.dk> 
+Thomas Søndergaard Christensen <thsc@mmmi.sdu.dk> 
 
 
 
